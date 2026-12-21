@@ -20,7 +20,7 @@ class QnnInteg_Stft_FallbackTest : public QnnHTPBackendTests,
 
 TEST_P(QnnInteg_Stft_FallbackTest, Case) {
   const auto& spec = GetParam();
-  ASSERT_TRUE(spec.FallsBack());
+  ASSERT_TRUE(spec.IsStftFallback());
   ProviderOptions options{{"backend_type", "htp"}, {"offload_graph_io_quantization", "0"}};
 #if defined(__linux__) && !defined(__aarch64__)
   options["soc_model"] = std::to_string(QNN_SOC_MODEL_SM8850);
@@ -35,7 +35,7 @@ TEST_P(QnnInteg_Stft_FallbackTest, Case) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    , QnnInteg_Stft_FallbackTest, ::testing::ValuesIn(GetStftFallbackSpecs()),
+    , QnnInteg_Stft_FallbackTest, ::testing::ValuesIn(MakeStftFallbackSpecs()),
     [](const ::testing::TestParamInfo<StftSpec>& info) { return std::string(info.param.name); });
 
 }  // namespace test

@@ -25,7 +25,7 @@ class QnnAcc_Stft_AccuracyTest : public QnnHTPBackendTests,
 
 TEST_P(QnnAcc_Stft_AccuracyTest, Case) {
   const auto& spec = GetParam();
-  ASSERT_FALSE(spec.FallsBack());
+  ASSERT_FALSE(spec.IsStftFallback());
   ProviderOptions options{{"backend_type", "htp"}, {"offload_graph_io_quantization", "0"}};
 #if defined(__linux__) && !defined(__aarch64__)
   options["soc_model"] = std::to_string(QNN_SOC_MODEL_SM8850);
@@ -75,7 +75,7 @@ TEST_P(QnnAcc_Stft_AccuracyTest, Case) {
 }
 
 INSTANTIATE_TEST_SUITE_P(
-    , QnnAcc_Stft_AccuracyTest, ::testing::ValuesIn(GetStftGraphSpecs()),
+    , QnnAcc_Stft_AccuracyTest, ::testing::ValuesIn(MakeStftGraphSpecs()),
     [](const ::testing::TestParamInfo<StftSpec>& info) { return std::string(info.param.name); });
 
 }  // namespace test
